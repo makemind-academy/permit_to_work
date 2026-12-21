@@ -1,0 +1,159 @@
+{
+  "type": "page",
+  "title": "Isolations",
+  "version": "1.0.1",
+  "state": { "initial": {
+    "rows": [],
+    "signature": "",
+    "status": "",
+    "requester": "",
+    "notice": ""
+  } },
+  "onInit": {
+    "type": "tool",
+    "tool": "permit.state",
+    "params": {}
+  },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear",
+      "direction": "vertical",
+      "alignment": "center",
+      "spacing": 14,
+      "children": [
+        {
+          "type": "text",
+          "text": "PERMIT TO WORK · PW-0412",
+          "style": {
+            "fontSize": 13,
+            "color": "#64748b",
+            "letterSpacing": 2.0
+          }
+        },
+        {
+          "type": "text",
+          "text": "{{status}}",
+          "style": {
+            "fontSize": 26,
+            "fontWeight": "bold",
+            "color": "#0f172a"
+          }
+        },
+        {
+          "type": "text",
+          "text": "{{requester}}",
+          "style": {
+            "fontSize": 16,
+            "color": "#475569"
+          }
+        },
+        {
+          "type": "box",
+          "width": 560,
+          "child": {
+            "type": "list",
+            "items": "{{rows}}",
+            "shrinkWrap": true,
+            "spacing": 6,
+            "itemTemplate": {
+              "type": "linear",
+              "direction": "horizontal",
+              "children": [
+                {
+                  "type": "expanded",
+                  "child": {
+                    "type": "text",
+                    "text": "{{item.isolation}}",
+                    "style": {
+                      "fontSize": 16,
+                      "color": "#0f172a"
+                    }
+                  }
+                },
+                {
+                  "type": "container",
+                  "width": 200,
+                  "alignment": "centerEnd",
+                  "child": {
+                    "type": "text",
+                    "text": "{{item.by}}",
+                    "style": {
+                      "fontSize": 15,
+                      "color": "#1d4ed8"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "{{signature}}",
+          "style": {
+            "fontSize": 16,
+            "color": "#1d4ed8"
+          }
+        },
+        {
+          "type": "linear",
+          "direction": "horizontal",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "button",
+              "label": "Start work",
+              "onTap": {
+                "type": "tool",
+                "tool": "permit.start",
+                "params": {}
+              }
+            },
+            {
+              "type": "button",
+              "label": "Electrician confirms power off",
+              "onTap": {
+                "type": "tool",
+                "tool": "permit.isolate",
+                "params": {
+                  "isolation": "power off at MCC-4",
+                  "by": "Lena (electrician)"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "label": "Fitter confirms valve closed",
+              "onTap": {
+                "type": "tool",
+                "tool": "permit.isolate",
+                "params": {
+                  "isolation": "suction valve V-12 closed",
+                  "by": "Sam (fitter)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Go to signing →",
+          "onTap": {
+            "type": "navigation",
+            "action": "push",
+            "route": "/sign"
+          }
+        },
+        {
+          "type": "text",
+          "text": "{{notice}}",
+          "style": {
+            "fontSize": 15,
+            "color": "#b45309"
+          }
+        }
+      ]
+    }
+  }
+}

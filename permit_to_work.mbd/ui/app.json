@@ -1,0 +1,10 @@
+{
+  "type": "application",
+  "title": "Permit to Work",
+  "version": "1.0.1",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/permit",
+    "/sign": "ui://pages/sign"
+  }
+}

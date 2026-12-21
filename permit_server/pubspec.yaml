@@ -1,0 +1,13 @@
+name: permit_server
+description: "Work cannot start until each isolation is confirmed by the person who made it and the permit is signed by someone else."
+version: 1.0.1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
